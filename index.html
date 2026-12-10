@@ -187,6 +187,16 @@ body{background:#fff}
 #page-about .serif em{color:#187F78!important}#page-markets .serif em{color:#FE6A2A!important}#page-network .serif em{color:#E43379!important}#page-governance .serif em{color:#3D7BE0!important}#page-contact .serif em{color:#1DBF74!important}
 .market-item.mk1{border-top:6px solid #FBB934!important}.market-item.mk2{border-top:6px solid #E43379!important}.market-item.mk3{border-top:6px solid #3D7BE0!important}.market-item.mk4{border-top:6px solid #FE6A2A!important}.market-item.mk5{border-top:6px solid #1DBF74!important}
 .pf-collage{border-top:0!important}
+</style><style id="circuit-row">
+/* African Circuit row: film on the right with an orange sun behind it, text on the left */
+#circuit .pl-grid{position:relative;isolation:isolate;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;column-gap:clamp(40px,6vw,120px)!important;--fh:min(620px,74vh)}
+#circuit .pf-film.tall{justify-self:end!important;height:var(--fh)!important}
+#circuit .pl-copy{max-width:620px}
+#circuit .pl-copy h3{font-size:clamp(48px,5.4vw,96px)}
+#circuit .pl-grid::after{content:"";position:absolute;z-index:-1;width:calc(var(--fh) * .95);aspect-ratio:1;border-radius:50%!important;
+  right:calc(5% + var(--fh) * 9 / 32 - var(--fh) * .475);top:50%;transform:translateY(-50%);
+  background:#FE6A2A;background-image:radial-gradient(rgba(0,0,0,.06) 1.2px,transparent 1.3px);background-size:7px 7px}
+@media(max-width:900px){#circuit .pl-grid{grid-template-columns:1fr!important}#circuit .pf-film.tall{justify-self:center!important;height:auto!important;width:min(100%,360px)}#circuit .pl-grid::after{display:none}}
 </style></head><body><div class="header-shell"><header class="sitehead"><a class="wordmark" href="#home"><span class="foundation-logo"><img alt="The Philanthropic Foundation official logo" src="media/foundation-logo.png"/></span><span>The Philanthropic<br/>Foundation<small>MAURITIUS · AFRICA</small></span></a><div class="nav-pill"><nav aria-label="Main navigation" id="navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#platform">Our Platform</a><a href="#markets">Markets</a><a href="#network">Network</a><a href="#governance">Governance</a><a class="mobile-contact" href="#contact">Contact</a></nav><a class="contact-link" href="#contact">Let’s connect <span class="arrow">↗</span></a><button aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation" class="menu">Menu</button></div></header></div><main>
 <div class="page" data-page="home" id="page-home"><section class="hero"><div aria-hidden="true" class="hero-image"></div><div class="hero-content shell"><span class="kicker">THE PHILANTHROPIC FOUNDATION / AFRICA &amp; THE INDIAN OCEAN</span><h1><span class="c1">Building Africa.</span><br/><span class="c2">By Africa.</span><br/><span class="c3">For Africa.</span></h1><p class="hero-desc">Mobilising African wealth, leadership and expertise alongside global capital to unlock the continent’s potential and create lasting, sustainable impact.</p><div class="hero-actions"><a class="button" href="#platform">Watch our platform <span>↗</span></a></div></div><span class="hero-caption">GOVERNANCE · RELATIONSHIPS · AFRICAN OPPORTUNITY</span><button aria-pressed="false" class="motion-toggle" hidden="hidden" type="button">Pause motion Ⅱ</button></section>
 <section aria-label="Our platform" class="pl" id="platform">
@@ -206,7 +216,7 @@ body{background:#fff}
 <small class="pl-fine">Facilitates introductions and dialogue; does not guarantee financing.</small>
 </div>
 <div class="pf-film tall" data-film="">
-<video playsinline="" poster="media/african-circuit-poster.jpg" preload="metadata" data-fallback="https://theafricancircuit.com/" data-label="The African Circuit"><source src="media/african-circuit-film.mp4" type="video/mp4"><source src="african-circuit-film.mp4" type="video/mp4"><source src="media/media/african-circuit-film.mp4" type="video/mp4"><source src="videos/media/african-circuit-film.mp4" type="video/mp4"></video></video>
+<video playsinline="" poster="media/african-circuit-poster.jpg" preload="metadata" data-fallback="https://theafricancircuit.com/" data-label="The African Circuit"><source src="media/african-circuit-film.mp4" type="video/mp4"><source src="african-circuit-film.mp4" type="video/mp4"><source src="media/media/african-circuit-film.mp4" type="video/mp4"><source src="videos/media/african-circuit-film.mp4" type="video/mp4"></video>
 <button aria-label="Play The African Circuit film, 1 minute" class="pf-play" type="button"><i></i><span>Watch · 1:00</span></button>
 <div class="pf-end"><a class="button" href="https://theafricancircuit.com/" rel="noopener" target="_blank">Visit The African Circuit <span>↗</span></a><button class="again" type="button">Watch again</button></div>
 </div>
@@ -232,7 +242,7 @@ body{background:#fff}
 <small class="pl-fine">Brand film. Not an offer. Fund activities remain subject to authorisations, definitive documentation and independent investment approval. No financing or investment approval is implied.</small>
 </div>
 <div class="pf-film wide" data-film="">
-<video playsinline="" poster="media/tap-teaser-poster.jpg" preload="metadata" data-fallback="https://tapfund.credit/" data-label="TAP Fund I"><source src="media/tap-teaser.mp4" type="video/mp4"><source src="tap-teaser.mp4" type="video/mp4"><source src="media/media/tap-teaser.mp4" type="video/mp4"><source src="videos/media/tap-teaser.mp4" type="video/mp4"></video></video>
+<video playsinline="" poster="media/tap-teaser-poster.jpg" preload="metadata" data-fallback="https://tapfund.credit/" data-label="TAP Fund I"><source src="media/tap-teaser.mp4" type="video/mp4"><source src="tap-teaser.mp4" type="video/mp4"><source src="media/media/tap-teaser.mp4" type="video/mp4"><source src="videos/media/tap-teaser.mp4" type="video/mp4"></video>
 <button aria-label="Play the TAP film, 36 seconds" class="pf-play" type="button"><i></i><span>Watch · 0:36</span></button>
 <div class="pf-end"><a class="button" href="https://tapfund.credit/" rel="noopener" target="_blank">Visit TAP Fund I <span>↗</span></a><button class="again" type="button">Watch again</button></div>
 </div>
