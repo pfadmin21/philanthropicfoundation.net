@@ -180,7 +180,7 @@ h1[tabindex="-1"]:focus{outline:none}
 <small class="pl-fine">Facilitates introductions and dialogue; does not guarantee financing.</small>
 </div>
 <div class="pf-film tall" data-film="">
-<video playsinline="" poster="media/african-circuit-poster.jpg" preload="metadata" src="media/african-circuit-film.mp4"></video>
+<video playsinline="" poster="media/african-circuit-poster.jpg" preload="metadata" data-fallback="https://theafricancircuit.com/" data-label="The African Circuit"><source src="media/african-circuit-film.mp4" type="video/mp4"><source src="african-circuit-film.mp4" type="video/mp4"><source src="media/media/african-circuit-film.mp4" type="video/mp4"><source src="videos/media/african-circuit-film.mp4" type="video/mp4"></video></video>
 <button aria-label="Play The African Circuit film, 1 minute" class="pf-play" type="button"><i></i><span>Watch · 1:00</span></button>
 <div class="pf-end"><a class="button" href="https://theafricancircuit.com/" rel="noopener" target="_blank">Visit The African Circuit <span>↗</span></a><button class="again" type="button">Watch again</button></div>
 </div>
@@ -202,13 +202,13 @@ h1[tabindex="-1"]:focus{outline:none}
 <div class="pl-tag"><b class="bullet b3">3</b><span>Invest</span></div>
 <h3>TAP Fund I</h3>
 <p>Proposed private credit for Africa’s climate transition.</p>
-<a class="pl-link" href="https://transitionpartners.africa/" rel="noopener" target="_blank">transitionpartners.africa ↗</a>
+<a class="pl-link" href="https://tapfund.credit/" rel="noopener" target="_blank">tapfund.credit ↗</a>
 <small class="pl-fine">Brand film. Not an offer. Fund activities remain subject to authorisations, definitive documentation and independent investment approval. No financing or investment approval is implied.</small>
 </div>
 <div class="pf-film wide" data-film="">
-<video playsinline="" poster="media/tap-teaser-poster.jpg" preload="metadata" src="media/tap-teaser.mp4"></video>
+<video playsinline="" poster="media/tap-teaser-poster.jpg" preload="metadata" data-fallback="https://tapfund.credit/" data-label="TAP Fund I"><source src="media/tap-teaser.mp4" type="video/mp4"><source src="tap-teaser.mp4" type="video/mp4"><source src="media/media/tap-teaser.mp4" type="video/mp4"><source src="videos/media/tap-teaser.mp4" type="video/mp4"></video></video>
 <button aria-label="Play the TAP film, 36 seconds" class="pf-play" type="button"><i></i><span>Watch · 0:36</span></button>
-<div class="pf-end"><a class="button" href="https://transitionpartners.africa/" rel="noopener" target="_blank">Visit TAP Fund I <span>↗</span></a><button class="again" type="button">Watch again</button></div>
+<div class="pf-end"><a class="button" href="https://tapfund.credit/" rel="noopener" target="_blank">Visit TAP Fund I <span>↗</span></a><button class="again" type="button">Watch again</button></div>
 </div>
 </div></article>
 <div class="pl-anchor shell">
@@ -240,7 +240,11 @@ document.getElementById('enquiry').addEventListener('submit',e=>{e.preventDefaul
     const v = box.querySelector('video');
     const play = () => { box.classList.remove('ended'); box.classList.add('playing'); v.muted = false; v.controls = true;
       v.play().catch(() => { v.muted = true; v.play().catch(() => {}) }) };
-    box.querySelector('.pf-play').addEventListener('click', play);
+    const srcs = v.querySelectorAll('source'); let failed = false;
+    const fail = () => { failed = true; const b = box.querySelector('.pf-play span'); if (b) b.textContent = 'Watch on ' + (v.dataset.fallback || '').replace(/^https?:\/\//, '').replace(/\/$/, '') + ' ↗' };
+    if (srcs.length) srcs[srcs.length - 1].addEventListener('error', fail);
+    v.addEventListener('error', fail);
+    box.querySelector('.pf-play').addEventListener('click', () => { if (failed && v.dataset.fallback) { window.open(v.dataset.fallback, '_blank', 'noopener'); return } play() });
     box.querySelector('.again').addEventListener('click', () => { v.currentTime = 0; play() });
     v.addEventListener('ended', () => { v.controls = false; box.classList.remove('playing'); box.classList.add('ended') });
     if ('IntersectionObserver' in window)        // scrolling away or changing page pauses the film
